@@ -172,7 +172,7 @@ footer .btns{justify-content:center}
     <p class="intro">Each project sits where clinical practice meets a data method. Hover over a node to see its connections, drag nodes to rearrange the map, and click a project to jump to it.</p>
     <div class="mapbox">
       <span class="hint">Hover · drag · click</span>
-      <svg id="net" role="img" aria-label="Network map linking clinical domains and methods to eight projects"></svg>
+      <svg id="net" role="img" aria-label="Network map linking clinical domains and methods to nine projects"></svg>
       <div class="legend" id="legend"></div>
     </div>
   </div>
@@ -220,9 +220,9 @@ footer .btns{justify-content:center}
       <article class="card" id="p-infovis">
         <div class="thumb" data-thumb="infovis"></div>
         <div class="body">
-          <span class="kind">Data visualization</span>
-          <h3>Personal health behavioral analytics</h3>
-          <p>Six-stage reproducible pipeline integrating four personal data sources (Apple Health, Spotify, Netflix, Mercado Libre). Four interactive visualizations, each answering one analytical question, delivered as a storytelling report.</p>
+          <span class="kind">Data visualization · storytelling</span>
+          <h3>What does my data say about me?</h3>
+          <p>A year of my own digital traces (Apple Health, Spotify, Netflix, Mercado Libre) integrated into a six-stage reproducible pipeline and told through four interactive visualizations, each answering one question about routine, mobility and digital habits.</p>
           <div class="tags"><span>Tableau</span><span>Flourish</span><span>Datawrapper</span><span>RAWGraphs</span><span>Python</span><span>R</span></div>
           <div class="more"><a href="https://jigarcia-2.github.io/infovis/visualizacion_datos_personales/">Live project →</a><a href="https://github.com/jigarcia-2/infovis">Repository →</a></div>
         </div>
@@ -236,6 +236,17 @@ footer .btns{justify-content:center}
           <p>Relational PostgreSQL model of hospital management and resource use. OLAP queries for productivity, absenteeism, medication consumption and cost recovery to support public health decisions.</p>
           <div class="tags"><span>SQL</span><span>PostgreSQL</span><span>OLAP</span><span>Data modeling</span></div>
           <div class="more"><a href="https://github.com/jigarcia-2/public-health-hospital-analytics">Repository →</a></div>
+        </div>
+      </article>
+
+      <article class="card" id="p-churn">
+        <div class="thumb" data-thumb="churn"></div>
+        <div class="body">
+          <span class="kind">Machine learning · Kaggle</span>
+          <h3>Bank churn: does imputing broken features help?</h3>
+          <p>LightGBM with Bayesian optimization to predict customer churn. Compared four ways of handling broken variables (none, NA, lag/lead interpolation, MICE) across seed ensembles. Honest result: no consistent gain, with differences driven by leaderboard noise.</p>
+          <div class="tags"><span>LightGBM</span><span>Bayesian optimization</span><span>MICE</span><span>R</span></div>
+          <div class="more"><a href="https://github.com/jigarcia-2/bank-churn-imputation-study">Repository →</a></div>
         </div>
       </article>
 
@@ -380,6 +391,9 @@ footer .btns{justify-content:center}
     registry: function(){ var s = '', pts = [22,25,31,29,36,41,38,46,52,49,57,63], c = v('--c-repro');
       var d = ''; pts.forEach(function(y,i){ var x = 40+i*26, yy = 125-y*1.6; d += (i?'L':'M')+x+' '+yy.toFixed(1)+' '; s += '<circle cx="'+x+'" cy="'+yy.toFixed(1)+'" r="3.5" fill="#fff" stroke="'+c+'" stroke-width="2"/>'; });
       return '<line x1="30" y1="128" x2="340" y2="128" stroke="'+ink+'" stroke-width="1"/><path d="'+d+'L326 128 L40 128 Z" fill="'+c+'" opacity=".12"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.2"/>' + s + '<text x="40" y="28" font-family="Fraunces,Georgia,serif" font-size="22" fill="'+ink+'">+33.8%</text><text x="40" y="44" font-family="Inter,sans-serif" font-size="10.5" fill="'+v('--muted')+'">new patients, 2024–2026</text>'; },
+    churn: function(){ var s = '', series = [[6215,6295,6765,6795,'--c-hsys'],[6935,6465,6755,6515,'--c-ml'],[7025,7326,7205,7055,'--c-rwe'],[6575,6735,6365,6685,'--c-repro']];
+      series.forEach(function(r){ var d = ''; for(var i=0;i<4;i++){ var x = 60+i*80, y = 130-(r[i]-6150)/1250*110; d += (i?'L':'M')+x+' '+y.toFixed(1)+' '; s += '<circle cx="'+x+'" cy="'+y.toFixed(1)+'" r="3.5" fill="'+v(r[4])+'"/>'; } s += '<path d="'+d+'" fill="none" stroke="'+v(r[4])+'" stroke-width="2"/>'; });
+      return '<line x1="40" y1="138" x2="320" y2="138" stroke="'+ink+'" stroke-width="1"/>' + s; },
     cxr: function(){ var s = '', m = [[.92,.05,.03],[.04,.9,.06],[.05,.09,.86]];
       for(var i=0;i<3;i++) for(var j=0;j<3;j++) s += '<rect x="'+(120+j*42)+'" y="'+(12+i*42)+'" width="40" height="40" fill="'+v('--c-ml')+'" opacity="'+(.08+m[i][j]*.85).toFixed(2)+'"/><text x="'+(140+j*42)+'" y="'+(37+i*42)+'" text-anchor="middle" font-size="12" font-family="Inter,sans-serif" fill="'+(m[i][j]>.5?'#fff':ink)+'">'+m[i][j].toFixed(2)+'</text>';
       return s; }
@@ -403,8 +417,9 @@ footer .btns{justify-content:center}
     {id:'faers', label:'FAERS polypharmacy thesis', to:['repro','rwe','ml']},
     {id:'scrna', label:'Endometrial scRNA-seq', to:['gen','repro']},
     {id:'registry', label:'Fertility unit registry', to:['repro','hsys','viz']},
-    {id:'infovis', label:'Health behavioral analytics', to:['viz','hsys']},
+    {id:'infovis', label:'A year in my own data', to:['viz','hsys']},
     {id:'hosp', label:'Hospital analytics', to:['hsys','viz']},
+    {id:'churn', label:'Bank churn study', to:['ml']},
     {id:'svm', label:'Breast cancer SVM', to:['ml','sig']},
     {id:'eeg', label:'EEG classification', to:['sig','ml']},
     {id:'cxr', label:'Chest X-ray CNN', to:['sig','ml']}
@@ -452,10 +467,10 @@ footer .btns{justify-content:center}
   var LAYOUT = {
     wide: { viz:[.10,.28], hsys:[.12,.72], infovis:[.24,.12], hosp:[.25,.46], registry:[.29,.82],
             clinic:[.43,.56], repro:[.40,.22], gen:[.60,.20], scrna:[.50,.06], rwe:[.55,.88], faers:[.64,.58],
-            ml:[.77,.46], sig:[.89,.24], svm:[.74,.12], eeg:[.92,.62], cxr:[.80,.84] },
+            ml:[.77,.46], sig:[.89,.24], svm:[.74,.12], eeg:[.92,.62], cxr:[.80,.84], churn:[.93,.42] },
     narrow: { viz:[.22,.05], hsys:[.76,.05], infovis:[.24,.18], hosp:[.76,.18], registry:[.26,.32], repro:[.72,.34],
               clinic:[.46,.47], gen:[.32,.59], scrna:[.74,.57], rwe:[.28,.71], faers:[.72,.69],
-              svm:[.20,.80], ml:[.50,.87], eeg:[.80,.80], cxr:[.22,.97], sig:[.78,.97] }
+              svm:[.20,.80], ml:[.50,.87], eeg:[.80,.80], cxr:[.22,.97], sig:[.78,.97], churn:[.50,.76] }
   };
   var dragging = null, dragMoved = false;
   function place(){
