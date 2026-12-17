@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jimena Taciana García, MD | Reproductive Medicine · Clinical Genetics · Real-World Data</title>
+<meta name="description" content="Physician (MD, OB-GYN and Reproductive Medicine) with training in clinical genetics, bioinformatics and data science. Real-world evidence, drug safety and clinical data projects. Buenos Aires, Argentina.">
+<meta property="og:title" content="Jimena Taciana García, MD">
+<meta property="og:description" content="Reproductive Medicine · Clinical Genetics · Real-World Data">
+<meta property="og:image" content="https://jigarcia-2.github.io/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --ink:#13243a; --muted:#5b6878; --rule:#e4e1d8;
+  --accent:#1a8f8a; --accent-ink:#ffffff;
+  --c-clinic:#13243a; --c-repro:#c06c84; --c-rwe:#1a8f8a; --c-gen:#6c5ba7;
+  --c-ml:#2f6fae; --c-sig:#c98526; --c-viz:#3f9b6b; --c-hsys:#7a8794;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:80px 0;border-top:1px solid var(--rule)}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px;display:block}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:10px}
+.intro{color:var(--muted);max-width:62ch;margin-bottom:36px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(247,246,242,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.mark{font-family:var(--serif);font-size:1.15rem;color:var(--ink);text-decoration:none}
+.navlinks{display:flex;gap:24px;font-size:.92rem}
+.navlinks a{color:var(--muted);text-decoration:none}
+.navlinks a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:72px 0 56px;border-top:none}
+.hero .top{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5vw,3.6rem)}
+.subtitle{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.4rem);color:var(--accent);margin:10px 0 20px}
+.lead{font-size:1.08rem;color:var(--muted);max-width:56ch}
+.lead + .lead{margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.meta span{font-size:.84rem;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--surface)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:.92rem;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.line{border:1.5px solid var(--ink);color:var(--ink)}
+.portrait{justify-self:center;width:min(300px,100%);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 8px var(--surface),0 0 0 9px var(--rule),0 24px 48px rgba(19,36,58,.12)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
+.stat b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:600;color:var(--ink)}
+.stat small{color:var(--muted);font-size:.84rem;line-height:1.4;display:block}
+
+/* network */
+.mapbox{background:var(--surface);border:1px solid var(--rule);border-radius:18px;overflow:hidden;position:relative}
+#net{display:block;width:100%;height:520px;cursor:grab}
+#net .link{stroke:#cfd6dd;stroke-width:1.4;transition:stroke .2s,opacity .2s}
+#net .node{cursor:pointer}
+#net .node text{font-family:var(--sans);font-size:12.5px;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#net .node.domain text{font-weight:600;font-size:13px}
+#net.focus .link{opacity:.12}
+#net.focus .node{opacity:.25}
+#net.focus .link.on{opacity:1;stroke:var(--ink)}
+#net.focus .node.on{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:14px 20px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.legend .proj i{background:#fff;border:2px solid var(--ink)}
+.hint{position:absolute;top:14px;right:18px;font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.9);padding:4px 10px;border-radius:8px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;scroll-margin-top:80px}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(19,36,58,.10)}
+.card.flash{box-shadow:0 0 0 3px var(--accent)}
+.thumb{height:150px;background:#f1efe9;border-bottom:1px solid var(--rule)}
+.thumb svg{width:100%;height:100%;display:block}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kind{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.card h3{font-size:1.16rem}
+.card p{color:var(--muted);font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:.72rem;padding:3px 8px;border-radius:6px;background:#eef3f3;color:var(--ink)}
+.more{display:flex;gap:16px;font-size:.88rem;font-weight:600;padding-top:6px}
+.more a{text-decoration:none}
+.more a:hover{text-decoration:underline}
+
+/* path */
+.timeline{position:relative;margin-left:6px;border-left:2px solid var(--rule)}
+.step{position:relative;padding:0 0 30px 28px}
+.step::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.step .when{font-size:.82rem;color:var(--muted);font-weight:500}
+.step h3{font-family:var(--sans);font-size:1.02rem;font-weight:600;margin:2px 0 4px}
+.step p{color:var(--muted);font-size:.94rem;max-width:70ch}
+.note{color:var(--muted);font-size:.94rem;max-width:70ch;margin-top:4px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.list div{padding:12px 0;border-bottom:1px solid var(--rule)}
+.list b{display:block;font-weight:600;font-size:.96rem}
+.list small{color:var(--muted);font-size:.86rem}
+
+footer{padding:80px 0;border-top:1px solid var(--rule);text-align:center}
+footer h2{margin-bottom:10px}
+footer p{color:var(--muted);margin-bottom:24px}
+footer .btns{justify-content:center}
+.fine{margin-top:40px;font-size:.78rem;color:var(--muted)}
+
+@media (max-width:900px){
+  .navlinks{display:none}
+  .hero .top,.two{grid-template-columns:1fr}
+  .portrait{width:200px;grid-row:1}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+  #net{height:680px}
+  #net .node text{font-size:11px}
+  .hint{display:none}
+}
+@media (min-width:901px) and (max-width:1060px){ .grid{grid-template-columns:repeat(2,1fr)} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .card,.btn{transition:none} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">Jimena T. García</a>
+    <div class="navlinks">
+      <a href="#map">Map</a><a href="#work">Work</a><a href="#path">Path</a><a href="#training">Training</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap top">
+    <div>
+      <span class="kicker">Physician · MD, OB-GYN &amp; Reproductive Medicine</span>
+      <h1>Jimena Taciana García</h1>
+      <p class="subtitle">Reproductive Medicine · Clinical Genetics · Real-World Data</p>
+      <p class="lead">I am a reproductive medicine specialist with more than 10 years of clinical practice. I know what sits behind clinical data: how patients are treated, how complications such as OHSS show up, and how outcomes get recorded.</p>
+      <p class="lead">I combine that clinical view with formal training in clinical genetics, bioinformatics and data science, and I use it to turn healthcare data into evidence that clinicians and teams can act on.</p>
+      <div class="meta"><span>Buenos Aires, Argentina</span><span>EU citizen (Italian)</span><span>Remote / international</span></div>
+      <div class="btns">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn line" href="rwe-work-sample.pdf">RWE work sample (PDF)</a>
+        <a class="btn line" href="https://linkedin.com/in/jimena-taciana-garcia">LinkedIn</a>
+        <a class="btn line" href="https://github.com/jigarcia-2">GitHub</a>
+      </div>
+    </div>
+    <img class="portrait" src="profile.jpg" alt="Portrait of Jimena Taciana García">
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b data-count="10" data-suffix="+">10+</b><small>years of clinical practice in fertility and OB-GYN</small></div>
+      <div class="stat"><b data-count="530">530</b><small>patients in the clinical registry I built for a fertility unit (2024–2026)</small></div>
+      <div class="stat"><b data-count="16.7" data-dec="1" data-suffix="M">16.7M</b><small>unique FAERS cases analyzed in my MSc thesis</small></div>
+      <div class="stat"><b data-count="118672" data-sep="1">118,672</b><small>single cells analyzed from endometrial organoids</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="map">
+  <div class="wrap">
+    <span class="kicker">How it connects</span>
+    <h2>One clinical question, many kinds of data</h2>
+    <p class="intro">Each project sits where clinical practice meets a data method. Hover over a node to see its connections, drag nodes to rearrange the map, and click a project to jump to it.</p>
+    <div class="mapbox">
+      <span class="hint">Hover · drag · click</span>
+      <svg id="net" role="img" aria-label="Network map linking clinical domains and methods to eight projects"></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <span class="kicker">Selected work</span>
+    <h2>Projects</h2>
+    <p class="intro">End-to-end analytical work that combines clinical domain knowledge with reproducible data pipelines and clear reporting.</p>
+    <div class="grid">
+
+      <article class="card" id="p-faers">
+        <div class="thumb" data-thumb="faers"></div>
+        <div class="body">
+          <span class="kind">MSc thesis · Data Science · in progress</span>
+          <h3>Polypharmacy safety in reproductive medicine (FAERS)</h3>
+          <p>52 quarterly FAERS extracts integrated (19.5M records, 16.7M unique cases) into a cohort of 1.87M women and 4,001 fertility cases. Six reproducible treatment patterns found with NMF, including an off-label adjuvant block with limited safety evidence. Signal detection (PRR, ROR, BCPNN) is next.</p>
+          <div class="tags"><span>FAERS</span><span>MedDRA</span><span>NMF</span><span>Python</span><span>DuckDB</span></div>
+          <div class="more"><a href="rwe-work-sample.pdf">RWE work sample (PDF) →</a></div>
+        </div>
+      </article>
+
+      <article class="card" id="p-scrna">
+        <div class="thumb" data-thumb="scrna"></div>
+        <div class="body">
+          <span class="kind">MSc thesis · Bioinformatics</span>
+          <h3>Endometrial organoid single-cell RNA-seq</h3>
+          <p>Reproducible R + Seurat pipeline for 118,672 cells × 27,254 genes to explore stem/progenitor programs in human endometrial epithelium. Based on my thesis with the Carlos Simón Foundation group.</p>
+          <div class="tags"><span>R</span><span>Seurat</span><span>scRNA-seq</span></div>
+          <div class="more"><a href="https://github.com/jigarcia-2/endometrium-singlecell-pipeline">Repository →</a></div>
+        </div>
+      </article>
+
+      <article class="card" id="p-registry">
+        <div class="thumb" data-thumb="registry"></div>
+        <div class="body">
+          <span class="kind">Clinical analytics · ObSBA</span>
+          <h3>Fertility unit registry and annual report</h3>
+          <p>Relational clinical registry I designed for a fertility unit (530 new patients, 2024–2026), plus a Python script that turns the anonymized data into a yearly management report with KPIs, charts and data-quality checks. Patient data stays private.</p>
+          <div class="tags"><span>Python</span><span>pandas</span><span>matplotlib</span><span>Excel</span></div>
+        </div>
+      </article>
+
+      <article class="card" id="p-infovis">
+        <div class="thumb" data-thumb="infovis"></div>
+        <div class="body">
+          <span class="kind">Data visualization</span>
+          <h3>Personal health behavioral analytics</h3>
+          <p>Six-stage reproducible pipeline integrating four personal data sources (Apple Health, Spotify, Netflix, Mercado Libre). Four interactive visualizations, each answering one analytical question, delivered as a storytelling report.</p>
+          <div class="tags"><span>Tableau</span><span>Flourish</span><span>Datawrapper</span><span>RAWGraphs</span><span>Python</span><span>R</span></div>
+          <div class="more"><a href="https://jigarcia-2.github.io/infovis/visualizacion_datos_personales/">Live project →</a><a href="https://github.com/jigarcia-2/infovis">Repository →</a></div>
+        </div>
+      </article>
+
+      <article class="card" id="p-hosp">
+        <div class="thumb" data-thumb="hosp"></div>
+        <div class="body">
+          <span class="kind">Data warehouse · OLAP</span>
+          <h3>Public health hospital analytics</h3>
+          <p>Relational PostgreSQL model of hospital management and resource use. OLAP queries for productivity, absenteeism, medication consumption and cost recovery to support public health decisions.</p>
+          <div class="tags"><span>SQL</span><span>PostgreSQL</span><span>OLAP</span><span>Data modeling</span></div>
+          <div class="more"><a href="https://github.com/jigarcia-2/public-health-hospital-analytics">Repository →</a></div>
+        </div>
+      </article>
+
+      <article class="card" id="p-svm">
+        <div class="thumb" data-thumb="svm"></div>
+        <div class="body">
+          <span class="kind">Machine learning</span>
+          <h3>Breast cancer classification</h3>
+          <p>SVM model (polynomial and RBF kernels) to classify breast tumors as benign or malignant, evaluated on clinically relevant metrics (sensitivity, specificity, AUC) rather than raw accuracy.</p>
+          <div class="tags"><span>SVM</span><span>Model evaluation</span><span>R</span></div>
+          <div class="more"><a href="https://github.com/jigarcia-2/breast-cancer-svm">Repository →</a></div>
+        </div>
+      </article>
+
+      <article class="card" id="p-eeg">
+        <div class="thumb" data-thumb="eeg"></div>
+        <div class="body">
+          <span class="kind">Signal processing</span>
+          <h3>EEG cognitive state classification</h3>
+          <p>Pipeline for 8-channel EEG: band-pass filtering, 2-second windows and 104 spectral, amplitude and complexity features. Classifies rest, eyes closed and emotional image viewing with 93% accuracy, driven mainly by beta power and Hjorth parameters.</p>
+          <div class="tags"><span>Python</span><span>SciPy</span><span>scikit-learn</span><span>Time series</span></div>
+          <div class="more"><a href="https://github.com/jigarcia-2/eeg-cognitive-state-classification">Repository →</a></div>
+        </div>
+      </article>
+
+      <article class="card" id="p-cxr">
+        <div class="thumb" data-thumb="cxr"></div>
+        <div class="body">
+          <span class="kind">Deep learning · Imaging</span>
+          <h3>Chest X-ray classification</h3>
+          <p>Transfer learning with MobileNetV2 to classify chest X-rays as COVID-19, normal or viral pneumonia, as a baseline for triage support. Errors analyzed with per-class sensitivity, specificity and confusion matrices.</p>
+          <div class="tags"><span>CNN</span><span>MobileNetV2</span><span>Python</span></div>
+          <div class="more"><a href="https://github.com/jigarcia-2/rx_analysis">Repository →</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <span class="kicker">Career path</span>
+    <h2>Ten years of clinical practice, now converging with data</h2>
+    <p class="intro">Each stage added a clinical skill and, more recently, a data skill.</p>
+    <div class="timeline">
+      <div class="step"><span class="when">2024 – present</span><h3>Reproductive Medicine Specialist — ObSBA, Sanatorio Julio Méndez</h3><p>Helped set up the fertility unit. Fertility care, ultrasound and treatment follow-up; built and maintain the unit's clinical registry and its annual management report.</p></div>
+      <div class="step"><span class="when">2023 – 2025</span><h3>Reproductive Medicine Specialist — Dr. Laura Kanzepolsky's team</h3><p>Recurrent pregnancy loss, implantation failure and patients with immunological conditions, alongside a Diploma in Clinical Genetics &amp; Rare Diseases (UPV).</p></div>
+      <div class="step"><span class="when">2022 – 2023</span><h3>Bioinformatics Internship — INCLIVA, Carlos Simón Foundation (Valencia)</h3><p>Single-cell RNA-seq analysis of endometrial organoids, as part of an MSc in Bioinformatics (VIU).</p></div>
+      <div class="step"><span class="when">2019 – 2021</span><h3>Reproductive Medicine Fellowship — IFER</h3><p>Ovulation monitoring, oocyte retrieval and support for IVF cycles with preimplantation genetic testing (PGT), alongside OB-GYN emergency care at Hospital Naval Pedro Mallo and Hospital J. M. Penna.</p></div>
+      <div class="step"><span class="when">2015 – 2019</span><h3>OB-GYN Residency — Hospital J. M. Penna, Buenos Aires</h3><p>Full residency training in a high-volume public hospital.</p></div>
+    </div>
+    <p class="note">I also teach occasionally in the OB-GYN specialization program at the University of Buenos Aires (UBA), since 2018.</p>
+  </div>
+</section>
+
+<section id="training">
+  <div class="wrap two">
+    <div>
+      <span class="kicker">Training</span>
+      <h2>Education &amp; certifications</h2>
+      <div class="list">
+        <div><b>MSc in Data Science (in progress)</b><small>Instituto Tecnológico de Buenos Aires (ITBA) · 2025 – present</small></div>
+        <div><b>Diploma in Clinical Genetics &amp; Rare Diseases</b><small>Universitat Politècnica de València (UPV) · 2023 – 2024</small></div>
+        <div><b>MSc in Bioinformatics</b><small>Universidad Internacional de Valencia (VIU) · 2021 – 2023</small></div>
+        <div><b>Specialist in Reproductive Medicine</b><small>IFER – UBA · 2019 – 2021</small></div>
+        <div><b>Specialist in Obstetrics &amp; Gynecology</b><small>Universidad de Buenos Aires · 2015 – 2019</small></div>
+        <div><b>Medical Doctor (MD)</b><small>Universidad del Salvador · 2006 – 2013</small></div>
+        <div><b>Introduction to Precision Medicine · Genetic Diagnosis in Rare Diseases</b><small>UPV · 2024</small></div>
+        <div><b>Advanced Course in Reproductive Medicine</b><small>Argentine Society of Reproductive Medicine (SAMER) · 2019 – 2020</small></div>
+        <div><b>ICH-GCP E6(R3) · Clinical Trial Monitoring</b><small>The Global Health Network · FEFyM</small></div>
+      </div>
+    </div>
+    <div>
+      <span class="kicker">Stack</span>
+      <h2>Tools &amp; methods</h2>
+      <div class="list">
+        <div><b>Clinical genetics</b><small>Precision medicine · genetic diagnosis · PGT · scRNA-seq (Seurat)</small></div>
+        <div><b>Drug safety &amp; RWE</b><small>FAERS · MedDRA · PRR / ROR / BCPNN · ICH-GCP</small></div>
+        <div><b>Languages</b><small>R · Python · SQL</small></div>
+        <div><b>Data</b><small>PostgreSQL · DuckDB · ETL · KPI reporting</small></div>
+        <div><b>Machine learning</b><small>Supervised and unsupervised models · NMF · SVM · CNN (transfer learning)</small></div>
+        <div><b>Visualization</b><small>Tableau · Flourish · Datawrapper · RAWGraphs · ggplot2 · Power BI (in progress)</small></div>
+        <div><b>Tools</b><small>Git · GitHub · Excel (advanced)</small></div>
+        <div><b>Languages spoken</b><small>Spanish (native) · English (B2, upper-intermediate)</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Buenos Aires, Argentina · EU citizen (Italian) · Remote / international</p>
+    <div class="btns">
+      <a class="btn solid" href="mailto:garciajimenat@gmail.com">Email me</a>
+      <a class="btn line" href="https://linkedin.com/in/jimena-taciana-garcia">LinkedIn</a>
+      <a class="btn line" href="https://github.com/jigarcia-2">GitHub</a>
+    </div>
+    <p class="fine">© 2026 Jimena Taciana García</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var css = getComputedStyle(document.documentElement);
+  function v(n){ return css.getPropertyValue(n).trim(); }
+  function rng(seed){ return function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+  /* ---------- project thumbnails (generated SVG) ---------- */
+  var W = 360, H = 150, ink = v('--ink');
+  var thumbs = {
+    faers: function(){ var r = rng(7), s = '', cols = ['--c-repro','--c-rwe','--c-gen','--c-ml','--c-sig','--c-viz'];
+      for(var i=0;i<6;i++) for(var j=0;j<14;j++){ var on = (j % 6 === i) || r() > .82;
+        s += '<rect x="'+(40+j*20)+'" y="'+(20+i*19)+'" width="16" height="15" rx="3" fill="'+v(cols[i])+'" opacity="'+(on? .85 : .12)+'"/>'; }
+      return s; },
+    scrna: function(){ var r = rng(11), s = '', cs = [[90,70,'--c-gen'],[170,50,'--c-repro'],[250,85,'--c-rwe'],[150,110,'--c-ml'],[290,40,'--c-sig']];
+      cs.forEach(function(c){ for(var k=0;k<70;k++){ var a = r()*6.283, d = Math.sqrt(r())*28;
+        s += '<circle cx="'+(c[0]+Math.cos(a)*d*1.3).toFixed(1)+'" cy="'+(c[1]+Math.sin(a)*d*.8).toFixed(1)+'" r="2.2" fill="'+v(c[2])+'" opacity=".75"/>'; } });
+      return s; },
+    infovis: function(){ var s = '', base = H-22, cols = ['--c-viz','--c-rwe','--c-sig','--c-repro'], r = rng(5);
+      for(var i=0;i<12;i++){ var y = base;
+        for(var k=0;k<4;k++){ var h = 6 + r()*24; y -= h; s += '<rect x="'+(36+i*25)+'" y="'+y.toFixed(1)+'" width="18" height="'+h.toFixed(1)+'" fill="'+v(cols[k])+'" opacity=".8"/>'; } }
+      return s + '<line x1="30" y1="'+base+'" x2="335" y2="'+base+'" stroke="'+ink+'" stroke-width="1"/>'; },
+    hosp: function(){ var s = '', c = v('--c-hsys');
+      [70,140,210].forEach(function(x,i){ s += '<ellipse cx="'+x+'" cy="40" rx="26" ry="8" fill="#fff" stroke="'+c+'" stroke-width="2"/><path d="M'+(x-26)+' 40 v60 a26 8 0 0 0 52 0 v-60" fill="none" stroke="'+c+'" stroke-width="2"/><path d="M'+(x-26)+' 70 a26 8 0 0 0 52 0" fill="none" stroke="'+c+'" stroke-width="1.2" opacity=".6"/>';
+        if(i<2) s += '<line x1="'+(x+30)+'" y1="70" x2="'+(x+40)+'" y2="70" stroke="'+ink+'" stroke-width="1.5"/>'; });
+      [40,62,30,78,55].forEach(function(h,i){ s += '<rect x="'+(260+i*15)+'" y="'+(112-h)+'" width="10" height="'+h+'" rx="2" fill="'+v('--c-rwe')+'" opacity=".8"/>'; });
+      return s; },
+    svm: function(){ var r = rng(3), s = '';
+      for(var k=0;k<70;k++){ var x = 30 + r()*300, y = 15 + r()*120, side = y > 75 + 35*Math.sin(x/60);
+        if(Math.abs(y - (75 + 35*Math.sin(x/60))) < 8) continue;
+        s += side ? '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="'+v('--c-repro')+'" opacity=".8"/>' : '<rect x="'+(x-3).toFixed(1)+'" y="'+(y-3).toFixed(1)+'" width="6.5" height="6.5" fill="'+v('--c-ml')+'" opacity=".8"/>'; }
+      var d = 'M30 '+(75+35*Math.sin(.5)).toFixed(1); for(var x=40;x<=330;x+=10) d += ' L'+x+' '+(75+35*Math.sin(x/60)).toFixed(1);
+      return s + '<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="1" stroke-dasharray="4 4" transform="translate(0,-10)" opacity=".5"/><path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="1" stroke-dasharray="4 4" transform="translate(0,10)" opacity=".5"/>'; },
+    eeg: function(){ var s = '', cols = ['--c-sig','--c-ml','--c-gen','--c-rwe'], r = rng(9);
+      for(var c=0;c<4;c++){ var d = '', y0 = 28 + c*30, f = .08 + c*.05;
+        for(var x=20;x<=340;x+=3){ var y = y0 + Math.sin(x*f)*7 + Math.sin(x*f*2.7)*3 + (r()-.5)*4; d += (x===20?'M':'L')+x+' '+y.toFixed(1)+' '; }
+        s += '<path d="'+d+'" fill="none" stroke="'+v(cols[c])+'" stroke-width="1.6"/>'; }
+      return s + '<rect x="150" y="12" width="60" height="126" fill="'+ink+'" opacity=".06"/>'; },
+    registry: function(){ var s = '', pts = [22,25,31,29,36,41,38,46,52,49,57,63], c = v('--c-repro');
+      var d = ''; pts.forEach(function(y,i){ var x = 40+i*26, yy = 125-y*1.6; d += (i?'L':'M')+x+' '+yy.toFixed(1)+' '; s += '<circle cx="'+x+'" cy="'+yy.toFixed(1)+'" r="3.5" fill="#fff" stroke="'+c+'" stroke-width="2"/>'; });
+      return '<line x1="30" y1="128" x2="340" y2="128" stroke="'+ink+'" stroke-width="1"/><path d="'+d+'L326 128 L40 128 Z" fill="'+c+'" opacity=".12"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.2"/>' + s + '<text x="40" y="28" font-family="Fraunces,Georgia,serif" font-size="22" fill="'+ink+'">+33.8%</text><text x="40" y="44" font-family="Inter,sans-serif" font-size="10.5" fill="'+v('--muted')+'">new patients, 2024–2026</text>'; },
+    cxr: function(){ var s = '', m = [[.92,.05,.03],[.04,.9,.06],[.05,.09,.86]];
+      for(var i=0;i<3;i++) for(var j=0;j<3;j++) s += '<rect x="'+(120+j*42)+'" y="'+(12+i*42)+'" width="40" height="40" fill="'+v('--c-ml')+'" opacity="'+(.08+m[i][j]*.85).toFixed(2)+'"/><text x="'+(140+j*42)+'" y="'+(37+i*42)+'" text-anchor="middle" font-size="12" font-family="Inter,sans-serif" fill="'+(m[i][j]>.5?'#fff':ink)+'">'+m[i][j].toFixed(2)+'</text>';
+      return s; }
+  };
+  document.querySelectorAll('[data-thumb]').forEach(function(el){
+    el.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+thumbs[el.dataset.thumb]()+'</svg>';
+  });
+
+  /* ---------- network map ---------- */
+  var domains = [
+    {id:'clinic', label:'Clinical practice', color:'--c-clinic', r:16},
+    {id:'repro',  label:'Reproductive medicine', color:'--c-repro', r:13},
+    {id:'gen',    label:'Genomics & bioinformatics', color:'--c-gen', r:13},
+    {id:'rwe',    label:'Drug safety & RWE', color:'--c-rwe', r:13},
+    {id:'ml',     label:'Machine learning', color:'--c-ml', r:13},
+    {id:'sig',    label:'Biosignals & imaging', color:'--c-sig', r:12},
+    {id:'viz',    label:'Data visualization', color:'--c-viz', r:12},
+    {id:'hsys',   label:'Health data & SQL', color:'--c-hsys', r:12}
+  ];
+  var projects = [
+    {id:'faers', label:'FAERS polypharmacy thesis', to:['repro','rwe','ml']},
+    {id:'scrna', label:'Endometrial scRNA-seq', to:['gen','repro']},
+    {id:'registry', label:'Fertility unit registry', to:['repro','hsys','viz']},
+    {id:'infovis', label:'Health behavioral analytics', to:['viz','hsys']},
+    {id:'hosp', label:'Hospital analytics', to:['hsys','viz']},
+    {id:'svm', label:'Breast cancer SVM', to:['ml','sig']},
+    {id:'eeg', label:'EEG classification', to:['sig','ml']},
+    {id:'cxr', label:'Chest X-ray CNN', to:['sig','ml']}
+  ];
+  var nodes = [], links = [], byId = {};
+  domains.forEach(function(d){ d.kind='domain'; nodes.push(d); });
+  projects.forEach(function(p){ p.kind='project'; p.r=7; nodes.push(p); p.to.forEach(function(t){ links.push({s:p.id,t:t}); }); });
+  ['repro','gen','rwe','hsys'].forEach(function(t){ links.push({s:'clinic',t:t,strong:1}); });
+  nodes.forEach(function(n){ byId[n.id]=n; });
+
+  var legend = document.getElementById('legend');
+  legend.innerHTML = domains.map(function(d){ return '<span><i style="background:'+v(d.color)+'"></i>'+d.label+'</span>'; }).join('') + '<span class="proj"><i></i>Project</span>';
+
+  var svg = document.getElementById('net'), NS = 'http://www.w3.org/2000/svg', w, h;
+  function el(t,a){ var e = document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  var gL = el('g',{}), gN = el('g',{}); svg.appendChild(gL); svg.appendChild(gN);
+
+  function measure(){ var b = svg.getBoundingClientRect(); w = b.width; h = b.height; svg.setAttribute('viewBox','0 0 '+w+' '+h); }
+  measure();
+
+  links.forEach(function(l){ l.a = byId[l.s]; l.b = byId[l.t]; l.line = el('line',{'class':'link'}); gL.appendChild(l.line); });
+  nodes.forEach(function(n){
+    var g = el('g',{'class':'node '+n.kind, tabindex:0}), c;
+    if(n.kind==='domain') c = el('circle',{r:n.r, fill:v(n.color)});
+    else c = el('circle',{r:n.r, fill:'#fff', stroke:v('--ink'), 'stroke-width':2.2});
+    var t = el('text',{x:0, y:n.kind==='domain'? n.r+16 : n.r+14, 'text-anchor':'middle'}); t.textContent = n.label;
+    g.appendChild(c); g.appendChild(t); gN.appendChild(g); n.g = g;
+    g.addEventListener('mouseenter',function(){ focus(n); });
+    g.addEventListener('focus',function(){ focus(n); });
+    g.addEventListener('mouseleave',unfocus);
+    g.addEventListener('blur',unfocus);
+    g.addEventListener('click',function(){ if(n.kind==='project' && !dragMoved) go(n.id); });
+    g.addEventListener('keydown',function(e){ if(e.key==='Enter' && n.kind==='project') go(n.id); });
+  });
+
+  function focus(n){
+    svg.classList.add('focus');
+    n.g.classList.add('on');
+    links.forEach(function(l){ if(l.a===n || l.b===n){ l.line.classList.add('on'); l.a.g.classList.add('on'); l.b.g.classList.add('on'); } });
+  }
+  function unfocus(){ svg.classList.remove('focus'); svg.querySelectorAll('.on').forEach(function(e){ e.classList.remove('on'); }); }
+  function go(id){ var card = document.getElementById('p-'+id); card.scrollIntoView({behavior: reduce?'auto':'smooth', block:'center'}); card.classList.add('flash'); setTimeout(function(){ card.classList.remove('flash'); },1600); }
+
+  /* hand-designed layouts (fractions of the map), one for wide and one for narrow screens */
+  var LAYOUT = {
+    wide: { viz:[.10,.28], hsys:[.12,.72], infovis:[.24,.12], hosp:[.25,.46], registry:[.29,.82],
+            clinic:[.43,.56], repro:[.40,.22], gen:[.60,.20], scrna:[.50,.06], rwe:[.55,.88], faers:[.64,.58],
+            ml:[.77,.46], sig:[.89,.24], svm:[.74,.12], eeg:[.92,.62], cxr:[.80,.84] },
+    narrow: { viz:[.22,.05], hsys:[.76,.05], infovis:[.24,.18], hosp:[.76,.18], registry:[.26,.32], repro:[.72,.34],
+              clinic:[.46,.47], gen:[.32,.59], scrna:[.74,.57], rwe:[.28,.71], faers:[.72,.69],
+              svm:[.20,.80], ml:[.50,.87], eeg:[.80,.80], cxr:[.22,.97], sig:[.78,.97] }
+  };
+  var dragging = null, dragMoved = false;
+  function place(){
+    var L = w < 600 ? LAYOUT.narrow : LAYOUT.wide;
+    nodes.forEach(function(n){ var f = n.f || L[n.id]; n.x = f[0]*w; n.y = f[1]*(h-60)+30; });
+  }
+  function draw(s){
+    nodes.forEach(function(n,i){ n.dx = s===null ? 0 : Math.sin(s*.6+i)*2.4; n.dy = s===null ? 0 : Math.cos(s*.5+i*1.3)*2.4;
+      n.g.setAttribute('transform','translate('+(n.x+n.dx).toFixed(1)+','+(n.y+n.dy).toFixed(1)+')'); });
+    links.forEach(function(l){ l.line.setAttribute('x1',(l.a.x+l.a.dx).toFixed(1)); l.line.setAttribute('y1',(l.a.y+l.a.dy).toFixed(1));
+      l.line.setAttribute('x2',(l.b.x+l.b.dx).toFixed(1)); l.line.setAttribute('y2',(l.b.y+l.b.dy).toFixed(1)); });
+  }
+  place(); draw(null);
+  var t0 = performance.now();
+  function loop(t){ draw(reduce ? null : (t-t0)/1000); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+
+  function pt(e){ var b = svg.getBoundingClientRect(); return {x:e.clientX-b.left, y:e.clientY-b.top}; }
+  svg.addEventListener('pointerdown',function(e){ var g = e.target.closest('.node'); if(!g) return;
+    dragging = nodes.find(function(n){ return n.g===g; }); dragMoved = false; svg.setPointerCapture(e.pointerId); svg.style.cursor='grabbing'; });
+  svg.addEventListener('pointermove',function(e){ if(!dragging) return; var p = pt(e); dragMoved = true;
+    dragging.x = Math.max(30, Math.min(w-30, p.x)); dragging.y = Math.max(20, Math.min(h-30, p.y));
+    dragging.f = [dragging.x/w, (dragging.y-30)/(h-60)]; });
+  svg.addEventListener('pointerup',function(){ dragging = null; svg.style.cursor=''; setTimeout(function(){ dragMoved = false; },0); });
+  window.addEventListener('resize',function(){ var wasNarrow = w < 600; measure(); if((w < 600) !== wasNarrow) nodes.forEach(function(n){ delete n.f; }); place(); });
+
+  /* ---------- count-up stats ---------- */
+  function countUp(e){
+    var end = parseFloat(e.dataset.count), dec = +(e.dataset.dec||0), suf = e.dataset.suffix||'', st = null;
+    function fmt(x){ var s = x.toFixed(dec); return e.dataset.sep ? Number(s).toLocaleString('en-US') : s; }
+    function tick(ts){ if(!st) st = ts; var p = Math.min(1,(ts-st)/1300), q = 1-Math.pow(1-p,3); e.textContent = fmt(end*q)+suf; if(p<1) requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  }
+  if(!reduce && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ countUp(en.target); io.unobserve(en.target); } }); },{threshold:.5});
+    document.querySelectorAll('[data-count]').forEach(function(e){ io.observe(e); });
+  }
+})();
+</script>
+</body>
+</html>
