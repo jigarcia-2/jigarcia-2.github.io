@@ -172,7 +172,7 @@ footer .btns{justify-content:center}
     <p class="intro">Each project sits where clinical practice meets a data method. Hover over a node to see its connections, drag nodes to rearrange the map, and click a project to jump to it.</p>
     <div class="mapbox">
       <span class="hint">Hover · drag · click</span>
-      <svg id="net" role="img" aria-label="Network map linking clinical domains and methods to nine projects"></svg>
+      <svg id="net" role="img" aria-label="Network map linking clinical domains and methods to ten projects"></svg>
       <div class="legend" id="legend"></div>
     </div>
   </div>
@@ -247,6 +247,17 @@ footer .btns{justify-content:center}
           <p>LightGBM with Bayesian optimization to predict customer churn. Compared four ways of handling broken variables (none, NA, lag/lead interpolation, MICE) across seed ensembles. Honest result: no consistent gain, with differences driven by leaderboard noise.</p>
           <div class="tags"><span>LightGBM</span><span>Bayesian optimization</span><span>MICE</span><span>R</span></div>
           <div class="more"><a href="https://github.com/jigarcia-2/bank-churn-imputation-study">Repository →</a></div>
+        </div>
+      </article>
+
+      <article class="card" id="p-books">
+        <div class="thumb" data-thumb="books"></div>
+        <div class="body">
+          <span class="kind">Network science · Graph analysis</span>
+          <h3>What groups the books people read? A Goodreads reader network</h3>
+          <p>A network of 10,000 books built from 6 million Goodreads ratings, filtered with Jaccard similarity and a hypergeometric test. Louvain communities compared with genre tags show that some reader groups form around audience age rather than genre. Includes bridge books, a bridge-removal experiment and a neighbour-based classifier (AUC 0.97). Extended from a group project at ITBA.</p>
+          <div class="tags"><span>Python</span><span>NetworkX</span><span>Louvain</span><span>Plotly</span><span>Graph analysis</span></div>
+          <div class="more"><a href="https://github.com/jigarcia-2/goodreads-book-network">Repository →</a></div>
         </div>
       </article>
 
@@ -394,6 +405,14 @@ footer .btns{justify-content:center}
     churn: function(){ var s = '', series = [[6215,6295,6765,6795,'--c-hsys'],[6935,6465,6755,6515,'--c-ml'],[7025,7326,7205,7055,'--c-rwe'],[6575,6735,6365,6685,'--c-repro']];
       series.forEach(function(r){ var d = ''; for(var i=0;i<4;i++){ var x = 60+i*80, y = 130-(r[i]-6150)/1250*110; d += (i?'L':'M')+x+' '+y.toFixed(1)+' '; s += '<circle cx="'+x+'" cy="'+y.toFixed(1)+'" r="3.5" fill="'+v(r[4])+'"/>'; } s += '<path d="'+d+'" fill="none" stroke="'+v(r[4])+'" stroke-width="2"/>'; });
       return '<line x1="40" y1="138" x2="320" y2="138" stroke="'+ink+'" stroke-width="1"/>' + s; },
+    books: function(){ var s = '', r = rng(21), groups = [[90,70,'--c-viz'],[200,55,'--c-ml'],[285,95,'--c-repro']], pts = [];
+      groups.forEach(function(g){ s += '<ellipse cx="'+g[0]+'" cy="'+g[1]+'" rx="52" ry="34" fill="'+v(g[2])+'" opacity=".08" stroke="'+v(g[2])+'" stroke-dasharray="4 3"/>';
+        for(var k=0;k<11;k++){ var a = r()*6.283, d = Math.sqrt(r())*28; pts.push([g[0]+Math.cos(a)*d*1.4, g[1]+Math.sin(a)*d, g[2]]); } });
+      for(var i=0;i<pts.length;i++) for(var j=i+1;j<pts.length;j++){ var dx = pts[i][0]-pts[j][0], dy = pts[i][1]-pts[j][1];
+        if(pts[i][2]===pts[j][2] && dx*dx+dy*dy < 900) s += '<line x1="'+pts[i][0].toFixed(1)+'" y1="'+pts[i][1].toFixed(1)+'" x2="'+pts[j][0].toFixed(1)+'" y2="'+pts[j][1].toFixed(1)+'" stroke="'+ink+'" stroke-width=".6" opacity=".25"/>'; }
+      s += '<line x1="90" y1="70" x2="200" y2="55" stroke="'+ink+'" stroke-width="2" opacity=".25"/><line x1="200" y1="55" x2="285" y2="95" stroke="'+ink+'" stroke-width="2" opacity=".25"/>';
+      pts.forEach(function(p){ s += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.4" fill="'+v(p[2])+'"/>'; });
+      return s + '<path d="M245 74 l3.2 6.5 7.2 1 -5.2 5 1.2 7.1 -6.4 -3.4 -6.4 3.4 1.2 -7.1 -5.2 -5 7.2 -1z" fill="#ffd60a" stroke="'+ink+'" stroke-width="1"/>'; },
     cxr: function(){ var s = '', m = [[.92,.05,.03],[.04,.9,.06],[.05,.09,.86]];
       for(var i=0;i<3;i++) for(var j=0;j<3;j++) s += '<rect x="'+(120+j*42)+'" y="'+(12+i*42)+'" width="40" height="40" fill="'+v('--c-ml')+'" opacity="'+(.08+m[i][j]*.85).toFixed(2)+'"/><text x="'+(140+j*42)+'" y="'+(37+i*42)+'" text-anchor="middle" font-size="12" font-family="Inter,sans-serif" fill="'+(m[i][j]>.5?'#fff':ink)+'">'+m[i][j].toFixed(2)+'</text>';
       return s; }
@@ -420,6 +439,7 @@ footer .btns{justify-content:center}
     {id:'infovis', label:'A year in my own data', to:['viz','hsys']},
     {id:'hosp', label:'Hospital analytics', to:['hsys','viz']},
     {id:'churn', label:'Bank churn study', to:['ml']},
+    {id:'books', label:'Goodreads reader network', to:['ml']},
     {id:'svm', label:'Breast cancer SVM', to:['ml','sig']},
     {id:'eeg', label:'EEG classification', to:['sig','ml']},
     {id:'cxr', label:'Chest X-ray CNN', to:['sig','ml']}
@@ -467,10 +487,10 @@ footer .btns{justify-content:center}
   var LAYOUT = {
     wide: { viz:[.10,.28], hsys:[.12,.72], infovis:[.24,.12], hosp:[.25,.46], registry:[.29,.82],
             clinic:[.43,.56], repro:[.40,.22], gen:[.60,.20], scrna:[.50,.06], rwe:[.55,.88], faers:[.64,.58],
-            ml:[.77,.46], sig:[.89,.24], svm:[.74,.12], eeg:[.92,.62], cxr:[.80,.84], churn:[.93,.42] },
+            ml:[.77,.46], sig:[.89,.24], svm:[.74,.12], eeg:[.92,.62], cxr:[.80,.84], churn:[.93,.42], books:[.70,.30] },
     narrow: { viz:[.22,.05], hsys:[.76,.05], infovis:[.24,.18], hosp:[.76,.18], registry:[.26,.32], repro:[.72,.34],
               clinic:[.46,.47], gen:[.32,.59], scrna:[.74,.57], rwe:[.28,.71], faers:[.72,.69],
-              svm:[.20,.80], ml:[.50,.87], eeg:[.80,.80], cxr:[.22,.97], sig:[.78,.97], churn:[.50,.76] }
+              svm:[.20,.80], ml:[.50,.87], eeg:[.80,.80], cxr:[.22,.97], sig:[.78,.97], churn:[.50,.76], books:[.50,.97] }
   };
   var dragging = null, dragMoved = false;
   function place(){
